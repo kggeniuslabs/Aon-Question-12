@@ -43,43 +43,21 @@ function App() {
     { icon: <svg className="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>, text: `${course.seats} seats`, className: 'seats-text' }
   ];
 
+  // Write your JavaScript code here. You can add more functions, state variables, or any logic needed to implement the required functionality.
   const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-    if (errors[name]) setErrors(prev => ({ ...prev, [name]: '' }));
+    
   };
 
   const validateForm = () => {
-    const newErrors = {};
-    fields.forEach(field => {
-      const error = field.validation(formData[field.name]);
-      if (error) newErrors[field.name] = error;
-    });
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault();
-    if (validateForm()) {
-      setCourse({
-        name: formData.courseName,
-        instructor: formData.instructorName,
-        duration: formData.duration,
-        level: formData.level,
-        category: formData.category,
-        startDate: formData.startDate,
-        seats: formData.seats
-      });
-      setFormData({ courseName: '', instructorName: '', duration: '', level: '', category: '', startDate: '', seats: '' });
-      setShowModal(false);
-    }
+  
   };
 
   const handleCancel = () => {
-    setShowModal(false);
-    setFormData({ courseName: '', instructorName: '', duration: '', level: '', category: '', startDate: '', seats: '' });
-    setErrors({});
+   
   };
 
   return (
@@ -106,7 +84,7 @@ function App() {
       </div>
 
       <div className="buttonpart">
-        <button onClick={() => setShowModal(true)} className='addcoursebutton'>
+        <button className='addcoursebutton'>
           <svg className="plus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 5v14M5 12h14"/></svg>
           Add New Course
         </button>
@@ -132,7 +110,7 @@ function App() {
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 6L9 17l-5-5"/></svg>
                   Create Course
                 </button>
-                <button type="button" className='cancelbtn' onClick={handleCancel}>
+                <button type="button" className='cancelbtn'>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
                   Cancel
                 </button>
